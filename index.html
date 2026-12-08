@@ -11,7 +11,7 @@ extra_head: '<style>.delia-glow { text-shadow: 0 0 20px rgba(0,212,232,.6), 0 0 
   <div class="max-w-3xl mx-auto text-center">
     <img src="/images/deliaphonic-logo.jpeg" alt="Deliaphonic" class="w-full max-w-md mx-auto mb-10" />
     <p class="text-lg sm:text-xl text-zinc-200 leading-relaxed">
-      {% if site.data.snippets.delia_hero_intro %}{{ site.data.snippets.delia_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}A celebration of the life and work of electronic music pioneer Delia Derbyshire — born in Coventry in 1937 — in her home city.{% endif %}
+      {% editable "delia_hero_intro" %}{% if site.data.snippets.delia_hero_intro %}{{ site.data.snippets.delia_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}A celebration of the life and work of electronic music pioneer Delia Derbyshire — born in Coventry in 1937 — in her home city.{% endif %}{% endeditable %}
     </p>
     <div class="flex flex-wrap gap-3 justify-center mt-8">
       <a href="#programme" class="bg-delia-cyan text-black text-sm font-black px-6 py-3 rounded hover:bg-[#00b8cc] transition-colors">See the programme</a>
@@ -27,10 +27,10 @@ extra_head: '<style>.delia-glow { text-shadow: 0 0 20px rgba(0,212,232,.6), 0 0 
   <div class="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
     <div>
       <p class="text-xs tracking-widest uppercase text-delia-cyan mb-4">The story</p>
-      <h2 class="text-3xl font-black tracking-tight mb-6">{% if site.data.snippets.delia_about_heading %}{{ site.data.snippets.delia_about_heading.body }}{% else %}Who was Delia Derbyshire?{% endif %}</h2>
-      <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% if site.data.snippets.delia_about_p1 %}{{ site.data.snippets.delia_about_p1.body }}{% else %}Delia Derbyshire was born in Coventry in 1937. A pioneering electronic composer, her work at the BBC Radiophonic Workshop shaped the sound of a generation — including the original Doctor Who theme. She was decades ahead of her time.{% endif %}</p>
-      <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% if site.data.snippets.delia_about_p2 %}{{ site.data.snippets.delia_about_p2.body }}{% else %}Deliaphonic brings her spirit back home to Coventry through live performances, immersive installations, film screenings, and Delia Derbyshire Day — an annual celebration of her life and music.{% endif %}</p>
-      <p class="text-sm text-zinc-400 leading-relaxed">{% if site.data.snippets.delia_about_p3 %}{{ site.data.snippets.delia_about_p3.body }}{% else %}Run by <a href="https://the-tin.gigkit.site" class="text-delia-cyan hover:underline">The Tin</a> as part of our charitable mission to connect Coventry with its creative heritage — and to inspire the next generation of musicians to take risks.{% endif %}</p>
+      <h2 class="text-3xl font-black tracking-tight mb-6">{% editable "delia_about_heading" %}{% if site.data.snippets.delia_about_heading %}{{ site.data.snippets.delia_about_heading.body }}{% else %}Who was Delia Derbyshire?{% endif %}{% endeditable %}</h2>
+      <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% editable "delia_about_p1" %}{% if site.data.snippets.delia_about_p1 %}{{ site.data.snippets.delia_about_p1.body }}{% else %}Delia Derbyshire was born in Coventry in 1937. A pioneering electronic composer, her work at the BBC Radiophonic Workshop shaped the sound of a generation — including the original Doctor Who theme. She was decades ahead of her time.{% endif %}{% endeditable %}</p>
+      <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% editable "delia_about_p2" %}{% if site.data.snippets.delia_about_p2 %}{{ site.data.snippets.delia_about_p2.body }}{% else %}Deliaphonic brings her spirit back home to Coventry through live performances, immersive installations, film screenings, and Delia Derbyshire Day — an annual celebration of her life and music.{% endif %}{% endeditable %}</p>
+      <p class="text-sm text-zinc-400 leading-relaxed">{% editable "delia_about_p3" %}{% if site.data.snippets.delia_about_p3 %}{{ site.data.snippets.delia_about_p3.body }}{% else %}Run by <a href="https://the-tin.gigkit.site" class="text-delia-cyan hover:underline">The Tin</a> as part of our charitable mission to connect Coventry with its creative heritage — and to inspire the next generation of musicians to take risks.{% endif %}{% endeditable %}</p>
     </div>
     <div class="flex items-center justify-center">
       <svg viewBox="0 0 300 180" class="w-full max-w-sm" aria-label="Deliaphonic logo">
@@ -50,7 +50,7 @@ extra_head: '<style>.delia-glow { text-shadow: 0 0 20px rgba(0,212,232,.6), 0 0 
     <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-10">{{ site.data.settings.display.artists_label | default: "Line-up" }}</h2>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-zinc-900">
       {% for artist in site.data.artists %}
-      <a href="/artists/{{ artist.slug }}/" class="group relative aspect-square overflow-hidden bg-zinc-950">
+      {% editable_record "artist" artist.id %}<a href="/artists/{{ artist.slug }}/" class="group relative aspect-square overflow-hidden bg-zinc-950">
         {% if artist.photo %}
         <img src="{{ artist.photo.square | default: artist.photo.medium }}" alt="{{ artist.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
         {% else %}
@@ -60,7 +60,7 @@ extra_head: '<style>.delia-glow { text-shadow: 0 0 20px rgba(0,212,232,.6), 0 0 
           {% if artist.status == "upcoming" %}<span class="block text-[9px] font-black uppercase tracking-widest text-delia-cyan mb-0.5">Announced</span>{% endif %}
           <p class="text-sm font-bold text-white group-hover:text-delia-cyan transition-colors leading-tight">{{ artist.name }}</p>
         </div>
-      </a>
+      </a>{% endeditable_record %}
       {% endfor %}
     </div>
   </div>
@@ -139,8 +139,8 @@ extra_head: '<style>.delia-glow { text-shadow: 0 0 20px rgba(0,212,232,.6), 0 0 
   <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row gap-8 items-center">
     <div class="flex-1">
       <p class="text-xs tracking-widest uppercase text-tin-yellow mb-2">This is The Tin's work</p>
-      <h2 class="text-2xl font-black tracking-tight mb-3">{% if site.data.snippets.delia_support_heading %}{{ site.data.snippets.delia_support_heading.body }}{% else %}Deliaphonic is only possible because of your support{% endif %}</h2>
-      <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% if site.data.snippets.delia_support_body %}{{ site.data.snippets.delia_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants, and fundraising to run projects like Deliaphonic. If you believe in bringing Coventry's creative heritage to life, please consider supporting us.{% endif %}</p>
+      <h2 class="text-2xl font-black tracking-tight mb-3">{% editable "delia_support_heading" %}{% if site.data.snippets.delia_support_heading %}{{ site.data.snippets.delia_support_heading.body }}{% else %}Deliaphonic is only possible because of your support{% endif %}{% endeditable %}</h2>
+      <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% editable "delia_support_body" %}{% if site.data.snippets.delia_support_body %}{{ site.data.snippets.delia_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants, and fundraising to run projects like Deliaphonic. If you believe in bringing Coventry's creative heritage to life, please consider supporting us.{% endif %}{% endeditable %}</p>
     </div>
     <div class="flex flex-col gap-3 flex-shrink-0">
       <a href="https://the-tin.gigkit.site/#support" class="bg-tin-red text-white text-sm font-black px-8 py-3 rounded hover:bg-[#c0474d] transition-colors text-center">Donate to The Tin</a>
