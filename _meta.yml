@@ -32,3 +32,47 @@ content:
   label: Support body
   type: richtext
   scope: snippet
+- key: delia_cta_programme
+  label: 'See the programme button'
+  type: text
+  scope: snippet
+- key: delia_cta_support
+  label: 'Support Deliaphonic button'
+  type: text
+  scope: snippet
+- key: delia_story_kicker
+  label: 'Story kicker'
+  type: text
+  scope: snippet
+- key: delia_artists_kicker
+  label: 'Artists kicker'
+  type: text
+  scope: snippet
+- key: delia_programme_heading
+  label: 'Programme heading'
+  type: text
+  scope: snippet
+- key: delia_programme_events_empty
+  label: 'Programme events empty'
+  type: richtext
+  scope: snippet
+- key: delia_programme_empty
+  label: 'Programme info empty'
+  type: richtext
+  scope: snippet
+- key: delia_news_kicker
+  label: 'News kicker'
+  type: text
+  scope: snippet
+- key: delia_support_kicker
+  label: 'Support kicker'
+  type: text
+  scope: snippet
+- key: delia_cta_donate
+  label: 'Donate button'
+  type: text
+  scope: snippet
+- key: delia_cta_newsletter
+  label: 'Newsletter button'
+  type: text
+  scope: snippet
